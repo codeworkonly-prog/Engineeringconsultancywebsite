@@ -127,10 +127,10 @@ export function About() {
               {/* CTA */}
               <div className="flex gap-4">
                 <a
-                  href="/services"
+                  href="/portfolio"
                   className="bg-brand-600 hover:bg-brand-700 transition text-white px-6 py-3 rounded-xl font-semibold shadow-lg"
                 >
-                  Explore Services
+                  Explore Portfolio
                 </a>
 
                 <a
