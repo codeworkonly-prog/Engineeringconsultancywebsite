@@ -4,11 +4,15 @@ import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { ArrowLeft, Mail, Phone } from 'lucide-react';
 
+
 export function TeamMemberDetail() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { teamMembers } = useContent();
+  const { teamMembers, contactInfo } = useContent();
   const member = teamMembers.find((m) => m.slug === slug);
+  const email = contactInfo?.email || '';
+  const phone = contactInfo?.phone || '';
+
 
   if (!member) {
     return (
@@ -24,7 +28,9 @@ export function TeamMemberDetail() {
     );
   }
 
+
   const otherMembers = teamMembers.filter((m) => m.id !== member.id).slice(0, 3);
+
 
   return (
     <div>
@@ -38,6 +44,7 @@ export function TeamMemberDetail() {
         </div>
       </section>
 
+
       {/* Team Member Profile */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,12 +57,14 @@ export function TeamMemberDetail() {
               />
             </div>
 
+
             <div>
               <div className="inline-block px-3 py-1 bg-brand-100 text-brand-600 text-xs rounded-full mb-4">
                 {member.position}
               </div>
               <h1 className="text-4xl font-bold text-gray-900 mb-4">{member.name}</h1>
               <p className="text-xl text-gray-600 mb-8">{member.bio}</p>
+
 
               <div className="space-y-4">
                 <div className="flex items-center gap-3 text-gray-600">
@@ -64,11 +73,12 @@ export function TeamMemberDetail() {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">Email</p>
-                    <a href="mailto:consultingdiksha@gmail.com" className="text-brand-600 hover:underline">
-                      consultingdiksha@gmail.com
+                    <a href={`mailto:${email}`} className="text-brand-600 hover:underline">
+                      {email}
                     </a>
                   </div>
                 </div>
+
 
                 <div className="flex items-center gap-3 text-gray-600">
                   <div className="bg-brand-100 p-2 rounded-full">
@@ -76,8 +86,8 @@ export function TeamMemberDetail() {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">Phone</p>
-                    <a href="tel:+977-9841707077" className="text-brand-600 hover:underline">
-                      +977-9841707077
+                    <a href={`tel:${phone}`} className="text-brand-600 hover:underline">
+                      {phone}
                     </a>
                   </div>
                 </div>
@@ -87,6 +97,7 @@ export function TeamMemberDetail() {
         </div>
       </section>
 
+
       {/* Other Team Members */}
       {otherMembers.length > 0 && (
         <section className="py-16 bg-gray-50">
@@ -94,6 +105,7 @@ export function TeamMemberDetail() {
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold mb-4">Meet Other Team Members</h2>
             </div>
+
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {otherMembers.map((otherMember) => (
@@ -114,6 +126,7 @@ export function TeamMemberDetail() {
               ))}
             </div>
 
+
             <div className="text-center mt-8">
               <Link to="/team">
                 <Button variant="outline">View All Team Members</Button>
@@ -122,6 +135,7 @@ export function TeamMemberDetail() {
           </div>
         </section>
       )}
+
 
       {/* Contact CTA */}
       <section className="py-16 bg-brand-600 text-white">
