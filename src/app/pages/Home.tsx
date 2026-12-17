@@ -60,7 +60,40 @@ export function Home() {
     };
   }, [heroApi]);
 
-  const featuredPortfolioItems = portfolio.filter((item) => item.displayOnHome);
+  const explicitlyFeaturedItems = portfolio.filter((item) => item.displayOnHome);
+  const featuredPortfolioItems =
+    explicitlyFeaturedItems.length > 0
+      ? explicitlyFeaturedItems
+      : portfolio.slice(0, 6);
+  const featuredFallbackItems = [
+    {
+      id: "featured-projects",
+      title: "Engineering Projects",
+      shortDescription:
+        "Explore our project experience across infrastructure and engineering.",
+      featuredImage: "",
+      sector: "Projects",
+      link: "/projects",
+    },
+    {
+      id: "featured-consulting",
+      title: "Consulting Services",
+      shortDescription:
+        "Discover practical consultancy support for complex assignments.",
+      featuredImage: "",
+      sector: "Consulting",
+      link: "/consulting",
+    },
+    {
+      id: "featured-training",
+      title: "Training Programs",
+      shortDescription:
+        "View technical training and capacity-building programs.",
+      featuredImage: "",
+      sector: "Training",
+      link: "/training",
+    },
+  ];
   const featuredItemsPerLoop =
     featuredPortfolioItems.length > 0
       ? Math.max(1, Math.ceil(4 / featuredPortfolioItems.length))
@@ -100,6 +133,10 @@ export function Home() {
     if (item.type === "project") return `/projects/${item.slug}`;
     if (item.type === "consulting") return `/consulting/${item.slug}`;
     return `/training/${item.slug}`;
+  };
+
+  const getFeaturedImage = (item: PortfolioItem) => {
+    return item.featuredImage?.trim() || "";
   };
 
   const getClientPortfolioLink = (clientId: string) =>
@@ -466,7 +503,6 @@ export function Home() {
                       key={copy}
                       className="flex shrink-0 gap-8 pr-8"
                       aria-hidden={copy === 1}
-                      inert={copy === 1}
                     >
                       {featuredLoopItems.map((item, index) => (
                         <Link
@@ -477,11 +513,24 @@ export function Home() {
                         >
                           <Card className="h-full cursor-pointer overflow-hidden transition-all duration-300 hover:shadow-xl">
                             <div className="overflow-hidden">
-                              <img
-                                src={item.featuredImage}
-                                alt={item.title}
-                                className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                              />
+                              <div className="relative h-48 w-full overflow-hidden bg-brand-600">
+                                <div
+                                  className="absolute inset-0 flex items-center justify-center text-5xl font-bold tracking-[0.18em] text-white"
+                                  aria-hidden="true"
+                                >
+                                  DCP
+                                </div>
+                                {getFeaturedImage(item) && (
+                                  <img
+                                    src={getFeaturedImage(item)}
+                                    alt={item.title}
+                                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                    onError={(event) => {
+                                      event.currentTarget.style.display = "none";
+                                    }}
+                                  />
+                                )}
+                              </div>
                             </div>
 
                             <CardContent className="pt-6">
@@ -506,7 +555,34 @@ export function Home() {
                 </div>
               </div>
             ) : (
-              <p className="text-center text-gray-600">No featured work available.</p>
+              <div className="grid gap-6 md:grid-cols-3">
+                {featuredFallbackItems.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={item.link}
+                    className="group"
+                  >
+                    <Card className="h-full cursor-pointer overflow-hidden transition-all duration-300 hover:shadow-xl">
+                      <div className="overflow-hidden">
+                      <div className="flex h-48 w-full items-center justify-center bg-brand-600 text-5xl font-bold tracking-[0.18em] text-white">
+                        DCP
+                      </div>
+                      </div>
+                      <CardContent className="pt-6">
+                        <div className="mb-3 inline-block rounded-full bg-brand-100 px-3 py-1 text-xs text-brand-600">
+                          {item.sector}
+                        </div>
+                        <h3 className="mb-2 font-semibold transition-colors group-hover:text-brand-600">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-gray-600">
+                          {item.shortDescription}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
             )}
 
             <div className="text-center mt-8">
